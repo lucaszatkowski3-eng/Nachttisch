@@ -17,5 +17,6 @@ android {
 }
 
 dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
     implementation("org.nanohttpd:nanohttpd:2.3.1")
 }
