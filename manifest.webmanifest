@@ -1,0 +1,20 @@
+{
+  "name": "Still – Tagesdashboard",
+  "short_name": "Still",
+  "description": "Ein ruhiges Dashboard für deinen Tag.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9e7df",
+  "theme_color": "#e9e7df",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
