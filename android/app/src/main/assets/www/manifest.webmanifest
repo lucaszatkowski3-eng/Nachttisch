@@ -1,0 +1,20 @@
+{
+  "name": "Still – Bedside Display",
+  "short_name": "Still",
+  "description": "Ein ruhiges Smart Display für deinen Nachttisch.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101512",
+  "theme_color": "#101512",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
