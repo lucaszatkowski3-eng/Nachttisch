@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101512">
+<meta name="description" content="Still – dein ruhiges Smart Display für den Nachttisch.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<title>Still</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#101512;--panel:#1a211c;--panel2:#202a23;--ink:#edf1e9;--muted:#929d92;--line:rgba(235,242,231,.09);--accent:#b6c8ae;--green:#26372b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% -20%,#29372c 0%,transparent 55%),var(--bg)}
+button{font:inherit;color:inherit}.screen{width:min(900px,100%);min-height:100vh;margin:auto;padding:clamp(22px,5vw,54px);display:flex;flex-direction:column;justify-content:center;gap:clamp(25px,5vh,48px)}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font:800 15px Manrope;letter-spacing:2px;text-transform:uppercase;color:#b9c9b2}.brand span{color:#758275;font-weight:500}.settings{border:1px solid var(--line);background:#ffffff08;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}.settings svg{width:18px}
+.date{text-align:center;color:var(--muted);font-size:clamp(13px,2vw,17px);letter-spacing:.5px;text-transform:capitalize;margin:0 0 10px}.clock{text-align:center;font:500 clamp(88px,20vw,176px)/.95 Manrope;letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:#f2f4ed;text-shadow:0 8px 55px #0005}.clock .colon{color:#9eaf98;animation:pulse 2s infinite}.time-area{padding:10px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tile{background:linear-gradient(145deg,#202a23,#171e19);border:1px solid var(--line);border-radius:24px;padding:22px;min-height:150px;box-shadow:0 18px 55px #0002}.tile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.7px;text-transform:uppercase}.tile-head .dot{width:7px;height:7px;background:#819b7c;border-radius:50%;box-shadow:0 0 12px #819b7c66}.alarm-time{font:600 clamp(32px,6vw,48px) Manrope;letter-spacing:-2px;margin:17px 0 3px}.tile-sub{color:var(--muted);font-size:12px}.weather-main{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.temp{font:600 clamp(35px,6vw,48px) Manrope;letter-spacing:-2px}.weather-icon{font-size:35px}.weather-desc{color:var(--muted);font-size:12px;margin-top:2px}.bottom-row{display:flex;gap:12px}.mini{flex:1;display:flex;align-items:center;gap:13px;background:#ffffff06;border:1px solid var(--line);border-radius:18px;padding:15px 17px;min-width:0}.app-icon{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:#29372d}.app-icon svg{width:20px;height:20px}.mini-info{min-width:0;flex:1}.mini-info strong{display:block;font:600 13px Manrope}.mini-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini button{border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:9px 12px;font-size:11px;cursor:pointer}
+.footer{text-align:center;color:#69756b;font-size:10px;letter-spacing:.5px}
+dialog{border:1px solid var(--line);border-radius:22px;background:#1a211c;color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px));box-shadow:0 25px 100px #0009}dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}dialog h2{font:700 19px Manrope;margin:0 0 18px}.setting{padding:12px 0;border-top:1px solid var(--line)}.setting label{display:block;font-size:12px;margin-bottom:8px}.setting input{width:100%;background:#101512;border:1px solid var(--line);color:var(--ink);padding:11px;border-radius:10px}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.actions button{padding:10px 15px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;cursor:pointer}.actions .primary{background:#b6c8ae;color:#172019;border:0}
+@keyframes pulse{50%{opacity:.55}}
+@media(max-width:560px){.screen{justify-content:flex-start;padding:25px 18px 20px;gap:26px}.time-area{margin-top:8vh}.grid{grid-template-columns:1fr}.tile{min-height:130px;padding:19px}.bottom-row{flex-direction:column}.clock{font-size:clamp(84px,22vw,130px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="screen">
+<header class="top"><div class="brand">still <span>/ bedside</span></div><button class="settings" id="settingsOpen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.8 1.8 0 0 0-1.8 0l-.2.1h-3.6l-.1-.2a1.8 1.8 0 0 0-1.6-1l-.2.1-3.1-1.8.1-.2a1.8 1.8 0 0 0 0-1.8l-.1-.2v-3.6l.2-.1a1.8 1.8 0 0 0 1-1.6l-.1-.2 1.8-3.1.2.1a1.8 1.8 0 0 0 1.8 0l.2-.1h3.6l.1.2a1.8 1.8 0 0 0 1.6 1l.2-.1 3.1 1.8-.1.2a1.8 1.8 0 0 0 0 1.8l.1.2z"/></svg></button></header>
+<section class="time-area"><p class="date" id="date">Montag, 30. November</p><div class="clock" id="clock">--:--</div></section>
+<section class="grid">
+<article class="tile"><div class="tile-head"><span>Nächster Wecker</span><span class="dot"></span></div><div class="alarm-time" id="alarmTime">--:--</div><div class="tile-sub" id="alarmDetail">Warte auf Verbindung mit deinem Haupt-Handy</div></article>
+<article class="tile"><div class="tile-head"><span>Wetter</span><span id="weatherPlace">Hamburg</span></div><div class="weather-main"><div><div class="temp" id="temperature">--°</div><div class="weather-desc" id="weatherDesc">Wird geladen …</div></div><div class="weather-icon" id="weatherIcon">☁</div></div></article>
+</section>
+<section class="bottom-row">
+<div class="mini"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b6c8ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div class="mini-info"><strong>Spotify</strong><small id="spotifyStatus">Musik vom Haupt-Handy</small></div><button id="spotifyOpen">Öffnen</button></div>
+<div class="mini"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b6c8ae" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div><div class="mini-info"><strong>Kalender</strong><small id="calendarStatus">Termine vom Haupt-Handy</small></div><button id="calendarOpen">Öffnen</button></div>
+</section>
+<div class="footer" id="connectionStatus">STILL DISPLAY · BEREIT</div>
+</main>
+<dialog id="settings"><h2>Still Einstellungen</h2><div class="setting"><label for="city">Wetter-Standort</label><input id="city" value="Hamburg" placeholder="Stadt eingeben"></div><div class="setting"><label for="brightness">Display-Helligkeit</label><input id="brightness" type="range" min="35" max="100" value="100"></div><div class="actions"><button id="closeSettings">Schließen</button><button class="primary" id="saveSettings">Speichern</button></div></dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('still-bedside-v2')||'{}')}catch(e){return {}}})();
+function tick(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit'}).format(d);$('date').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(d)}
+tick();setInterval(tick,1000);
+const weatherCodes={0:['Klarer Himmel','☀'],1:['Überwiegend klar','🌤'],2:['Teilweise bewölkt','⛅'],3:['Bedeckt','☁'],45:['Neblig','🌫'],48:['Nebel','🌫'],51:['Nieselregen','🌦'],53:['Nieselregen','🌦'],55:['Starker Nieselregen','🌧'],61:['Leichter Regen','🌦'],63:['Regen','🌧'],65:['Starker Regen','🌧'],71:['Leichter Schnee','🌨'],73:['Schneefall','❄'],75:['Starker Schneefall','❄'],80:['Regenschauer','🌦'],81:['Regenschauer','🌧'],82:['Starke Schauer','🌧'],95:['Gewitter','⛈'],96:['Gewitter','⛈'],99:['Starkes Gewitter','⛈']};
+async function weather(city){$('weatherPlace').textContent=city;try{const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=de&format=json');const gd=await g.json();if(!gd.results?.length)throw Error();const p=gd.results[0];const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,weather_code&timezone=auto');const data=await r.json();const c=data.current;const w=weatherCodes[c.weather_code]||['Wetterlage','☁'];$('temperature').textContent=Math.round(c.temperature_2m)+'°';$('weatherDesc').textContent=w[0];$('weatherIcon').textContent=w[1];$('weatherPlace').textContent=p.name}catch(e){$('weatherDesc').textContent='Nicht verfügbar'}}
+weather(saved.city||'Hamburg');setInterval(()=>weather(saved.city||'Hamburg'),30*60*1000);
+$('settingsOpen').onclick=()=>$('settings').showModal();$('closeSettings').onclick=()=>$('settings').close();$('city').value=saved.city||'Hamburg';$('brightness').value=saved.brightness||100;
+$('saveSettings').onclick=()=>{const v={city:$('city').value.trim()||'Hamburg',brightness:Number($('brightness').value)};localStorage.setItem('still-bedside-v2',JSON.stringify(v));document.querySelector('.screen').style.opacity=v.brightness/100;weather(v.city);$('settings').close()};
+$('spotifyOpen').onclick=()=>window.open('https://open.spotify.com/','_blank','noopener');
+$('calendarOpen').onclick=()=>{window.location.href='https://calendar.google.com/'};
+// Native Android layer will provide this bridge once the companion apps are installed and paired.
+async function readNativeStatus(){try{if(window.StillBridge&&typeof window.StillBridge.getNextAlarm==='function'){const alarm=await window.StillBridge.getNextAlarm();if(alarm&&alarm.time){$('alarmTime').textContent=alarm.time;$('alarmDetail').textContent=alarm.label||'Auf deinem Haupt-Handy';$('connectionStatus').textContent='MIT HAUPT-HANDY VERBUNDEN';return}}}catch(e){}$('alarmTime').textContent='--:--';$('alarmDetail').textContent='Haupt-Handy noch nicht verbunden';$('connectionStatus').textContent='DISPLAY BEREIT · VERBINDUNG FOLGT'}
+readNativeStatus();setInterval(readNativeStatus,15000);
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+
+<div id="pairOverlay" style="display:none;position:fixed;inset:0;z-index:20;background:#101512f5;backdrop-filter:blur(14px);padding:24px;align-items:center;justify-content:center">
+  <div style="width:min(380px,100%);background:#1a211c;border:1px solid rgba(235,242,231,.12);border-radius:24px;padding:25px;box-shadow:0 25px 90px #0009">
+    <div style="font:800 13px Manrope;letter-spacing:2px;color:#b6c8ae">STILL CONNECT</div>
+    <h2 style="font:700 23px Manrope;margin:12px 0 8px">Mit Haupt-Handy verbinden</h2>
+    <p style="font-size:13px;line-height:1.55;color:#aab4aa">Gib den sechsstelligen Code ein, der in der Still-Connect-App auf deinem Haupt-Handy angezeigt wird. Beide Geräte müssen im selben WLAN sein.</p>
+    <input id="pairCodeInput" inputmode="numeric" maxlength="6" placeholder="000000" style="width:100%;margin-top:12px;padding:15px;border-radius:13px;border:1px solid rgba(235,242,231,.15);background:#101512;color:#fff;text-align:center;font:700 26px Manrope;letter-spacing:8px">
+    <button id="pairSubmit" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:13px;background:#b6c8ae;color:#172019;font-weight:700">Geräte verbinden</button>
+    <p id="pairError" style="min-height:18px;color:#e4a29a;font-size:12px;margin:10px 0 0"></p>
+  </div>
+</div>
+<script>
+(()=> {
+  if (location.port !== '8765' && !location.search.includes('localStill=1')) return;
+  const overlay=document.getElementById('pairOverlay'), input=document.getElementById('pairCodeInput');
+  const error=document.getElementById('pairError'), submit=document.getElementById('pairSubmit');
+  let token=localStorage.getItem('still-local-token');
+  const showPair=()=>{overlay.style.display='flex';};
+  const hidePair=()=>{overlay.style.display='none';};
+  async function pair(){
+    error.textContent='Verbinde …'; submit.disabled=true;
+    try{
+      const response=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:input.value.trim()})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||'Verbindung fehlgeschlagen');
+      token=data.token;localStorage.setItem('still-local-token',token);hidePair();await sync();
+    }catch(e){error.textContent=e.message;}finally{submit.disabled=false;}
+  }
+  submit.addEventListener('click',pair);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')pair();});
+  async function sync(){
+    if(!token){showPair();return;}
+    try{
+      const response=await fetch('/api/status',{headers:{'X-Still-Token':token},cache:'no-store'});
+      if(response.status===401){token=null;localStorage.removeItem('still-local-token');showPair();return;}
+      if(!response.ok)throw new Error('Synchronisierung fehlgeschlagen');
+      const data=await response.json();
+      if(data.nextAlarm){
+        const date=new Date(data.nextAlarm);
+        document.getElementById('alarmTime').textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit'}).format(date);
+        document.getElementById('alarmDetail').textContent='Nächster Systemwecker · vom Haupt-Handy';
+      }else{
+        document.getElementById('alarmTime').textContent='—';
+        document.getElementById('alarmDetail').textContent='Kein aktiver Systemwecker erkannt';
+      }
+      const events=data.events||[];
+      document.getElementById('calendarStatus').textContent=events.length
+        ? events.length+' Termine heute · '+events.slice(0,2).map(e=>e.title).join(', ')
+        : (data.calendarPermission?'Keine Termine heute':'Kalenderfreigabe fehlt');
+      document.getElementById('connectionStatus').textContent='MIT HAUPT-HANDY VERBUNDEN · LIVE';
+    }catch(e){
+      document.getElementById('connectionStatus').textContent='VERBINDUNG UNTERBROCHEN · ERNEUTER VERSUCH';
+    }
+  }
+  sync();setInterval(sync,15000);
+})();
+</script>
+
+</body></html>
