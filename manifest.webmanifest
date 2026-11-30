@@ -1,14 +1,14 @@
 {
-  "name": "Still – Tagesdashboard",
+  "name": "Still – Bedside Display",
   "short_name": "Still",
-  "description": "Ein ruhiges Dashboard für deinen Tag.",
+  "description": "Ein ruhiges Smart Display für deinen Nachttisch.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#e9e7df",
-  "theme_color": "#e9e7df",
+  "background_color": "#101512",
+  "theme_color": "#101512",
   "icons": [
     {
       "src": "./icon.svg",
