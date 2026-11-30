@@ -53,7 +53,7 @@ $('spotifyOpen').onclick=()=>window.open('https://open.spotify.com/','_blank','n
 $('calendarOpen').onclick=()=>{window.location.href='https://calendar.google.com/'};
 // Native Android layer will provide this bridge once the companion apps are installed and paired.
 async function readNativeStatus(){try{if(window.StillBridge&&typeof window.StillBridge.getNextAlarm==='function'){const alarm=await window.StillBridge.getNextAlarm();if(alarm&&alarm.time){$('alarmTime').textContent=alarm.time;$('alarmDetail').textContent=alarm.label||'Auf deinem Haupt-Handy';$('connectionStatus').textContent='MIT HAUPT-HANDY VERBUNDEN';return}}}catch(e){}$('alarmTime').textContent='--:--';$('alarmDetail').textContent='Haupt-Handy noch nicht verbunden';$('connectionStatus').textContent='DISPLAY BEREIT · VERBINDUNG FOLGT'}
-readNativeStatus();setInterval(readNativeStatus,15000);
+if(location.port!=='8765'){readNativeStatus();setInterval(readNativeStatus,15000);}
 if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script>
