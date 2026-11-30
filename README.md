@@ -26,7 +26,7 @@ Dann `http://localhost:8080` öffnen.
 
 ## GitHub Pages
 
-Im Repository unter **Settings → Pages** als Quelle den Branch `main` und den Ordner `/ (root)` auswählen. Nach dem Speichern stellt GitHub Pages die Website bereit.
+Die automatische Veröffentlichung ist bereits vorbereitet. Einmalig im Repository unter **Settings → Pages** bei **Build and deployment** als Source **GitHub Actions** auswählen. Danach veröffentlicht der Workflow bei jedem Push auf `main` automatisch die Website. Die Adresse lautet anschließend `https://lucaszatkowski3-eng.github.io/Nachttisch/`.
 
 ## Daten & Datenschutz
 
