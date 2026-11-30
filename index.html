@@ -34,7 +34,7 @@
     .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:30px;font-size:11px;opacity:0;pointer-events:none;transition:all .3s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
     @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes itemIn{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes modalIn{to{transform:translateY(0)}}
     @media(max-width:760px){.shell{padding:21px 17px 30px}header{margin-bottom:34px}.grid{grid-template-columns:1fr;gap:15px}.left,.right{gap:15px}.clock-card,.weather-card{min-height:205px}.greeting h1{letter-spacing:-1.5px}.date-label{display:none}.todo-card{padding:23px 20px}.weather-card{padding:23px 22px}footer{gap:10px;flex-wrap:wrap}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    body.reduced-motion *,body.reduced-motion *:before,body.reduced-motion *:after{@media (min-width:0px){animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}\n    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
