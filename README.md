@@ -1,61 +1,54 @@
-# Still — dein Tagesdashboard
+# Still — Bedside Display
 
-Ein ruhiges, responsives Tagesdashboard für Browser und später Android.
+Still ist ein ruhiges Smart Display für ein zweites Samsung-Handy am Nachttisch. Die Web/PWA-Oberfläche ist die erste Ausbaustufe; die geräteübergreifende Android-Verbindung folgt als native Erweiterung.
 
 ## Aktueller Stand
 
-- Uhrzeit und Datum in lokaler Gerätezeit
-- Wetterdaten über die kostenlose Open-Meteo-API
-- Aufgabenliste mit lokalem Speichern
-- Anpassbare Dashboard-Kacheln für Spotify und Kalender
-- Spotify per App-/Web-Link öffnen
-- Kalendertermine lokal als `.ics` erstellen und an eine Kalender-App übergeben
-- Automatischer Hell-/Dunkelmodus mit frei einstellbaren Uhrzeiten
-- Standortfreigabe optional; alternativ Ort manuell eingeben
-- PWA-Manifest und Service Worker für Installation und Offline-App-Shell
-- Keine Anmeldung, kein Backend und kein Cloudspeicher
+- Minimalistische Nachttisch-Oberfläche mit großer Uhr und Datum
+- Wetteranzeige über Open-Meteo
+- Dunkles, augenschonendes Design
+- Einstellbarer Wetter-Ort und Display-Dimmung
+- Spotify und Kalender können aus der Web-Version geöffnet werden
+- PWA-Manifest und Service Worker
+- Kein Firebase, kein eigener Server und kein Cloudspeicher
+
+## Geräte-Konzept
+
+- **Haupt-Handy:** bleibt die Quelle für Wecker, Kalender und Medien.
+- **Nachttisch-Handy (Galaxy S7, alternativ S10):** zeigt Still im Vollbild an.
+- **Verbindung:** direkte lokale Verbindung zwischen den Geräten im selben WLAN; keine Cloud ist dafür vorgesehen.
+
+## Wecker – technische Grenze
+
+Die Web-Version kann keine Wecker einer anderen Android-App auslesen. Android bietet nativen Apps eine API für den nächsten systemweit veröffentlichten Wecker (AlarmManager.getNextAlarmClock()), aber keine öffentliche Standard-API, die die komplette private Weckerliste der Samsung-Uhr-App ausliest. Deshalb zeigt die Web-Vorschau bis zur nativen Verbindung einen Verbindungsplatzhalter. Wir werden keine erfundene oder manuell synchronisierte Weckerliste als echte Samsung-Integration ausgeben.
+
+Referenz: https://developer.android.com/reference/android/app/AlarmManager#getNextAlarmClock()
+
+## Nächste Entwicklungsschritte
+
+1. Native Android-Begleit-App für das Haupt-Handy: nächsten Systemwecker lesen und freigegebene Daten lokal bereitstellen.
+2. Still-Display-App für das Galaxy S7: Vollbildbetrieb, automatischer Start und Verbindung zum Haupt-Handy.
+3. Kalenderzugriff mit expliziter Android-Berechtigung; Spotify-Steuerung abhängig von Android-Mediensteuerung und Spotify-Freigaben.
+4. Verbindung und Wiederverbindung im lokalen WLAN testen.
+
+Die Android-Integration ist noch nicht implementiert. Die Web-Oberfläche enthält bereits den vorgesehenen Bridge-Einstiegspunkt für den nativen Weckerstatus (window.StillBridge.getNextAlarm()).
 
 ## Lokal starten
 
-Einfach `index.html` über einen lokalen Webserver öffnen. Für PWA-Installation und Service Worker muss die Seite über HTTPS oder localhost laufen.
-
-Beispiel mit Python:
+Für PWA-Funktionen über HTTPS oder localhost öffnen. Beispiel:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Dann `http://localhost:8080` öffnen.
+Dann http://localhost:8080 aufrufen.
 
 ## GitHub Pages
 
-Die automatische Veröffentlichung ist bereits vorbereitet. Einmalig im Repository unter **Settings → Pages** bei **Build and deployment** als Source **GitHub Actions** auswählen. Danach veröffentlicht der Workflow bei jedem Push auf `main` automatisch die Website. Die Adresse lautet anschließend `https://lucaszatkowski3-eng.github.io/Nachttisch/`.
+Die Veröffentlichung ist über GitHub Actions vorbereitet. In **Settings → Pages** muss als Quelle **GitHub Actions** ausgewählt sein. Nach erfolgreicher Ausführung lautet die Website:
 
-## Daten & Datenschutz
+https://lucaszatkowski3-eng.github.io/Nachttisch/
 
-Aufgaben und Einstellungen werden ausschließlich im Browser auf dem jeweiligen Gerät in `localStorage` gespeichert. Es gibt keine Synchronisierung zwischen Geräten. Beim Löschen der Browserdaten können diese Informationen verloren gehen.
+## Datenschutz
 
-Für die Wetteranzeige werden Ort bzw. Koordinaten an Open-Meteo gesendet. Es werden keine Aufgaben oder Dashboard-Einstellungen übertragen. Die Wetterfunktion benötigt Internet; Uhr, Aufgaben und gespeicherte Einstellungen funktionieren auch offline.
-
-## Verbindungen: Web-Vorschau und Android-Ausbau
-
-Die Kacheln unter „Deine Verbindungen“ lassen sich in den Einstellungen einzeln ein- und ausblenden. Die Auswahl wird lokal gespeichert.
-
-In der Browser-Version kann Still Spotify über einen App-/Web-Link öffnen. Für den Kalender erzeugt Still eine `.ics`-Datei, die mit einer installierten Kalender-App geöffnet bzw. importiert werden kann. Die Browser-Version kann aus Sicherheitsgründen nicht einfach die privaten Kalenderdaten anderer Apps auslesen oder Spotify vollständig im Hintergrund fernsteuern.
-
-## Android-Ausbau
-
-Die Web-App bleibt die Vorschau und wird später mit Capacitor in eine Android-App eingebettet. Für echte Geräteintegration ergänzen wir native Android-Adapter:
-
-- **Kalender:** Android-Kalender-Provider mit expliziter Laufzeitberechtigung. Termine nur nach Zustimmung lesen oder erstellen.
-- **Spotify:** Spotify-App-Link als Basis; für Wiedergabesteuerung und Titelinformationen ist eine offizielle Spotify-Integration mit Nutzerautorisierung und den jeweils geltenden Spotify-Vorgaben nötig.
-- **Samsung/Android:** Android-Intents und passende System-APIs statt eines eigenen Servers. Samsung-spezifische Daten werden nur eingebunden, wenn eine unterstützte Schnittstelle vorhanden ist.
-- **Dynamisches Dashboard:** Die native App meldet verfügbare und freigegebene Funktionen an Still. Nur passende Kacheln werden angeboten; jede Verbindung kann separat deaktiviert werden.
-
-Es gibt weiterhin kein eigenes Backend und keinen Cloudspeicher. Native Integrationen benötigen gegebenenfalls Berechtigungen und können je nach installierter App, Android-Version und Hersteller variieren. Für den nativen Build werden Android Studio und das Android SDK benötigt.
-
-## Anpassungen
-
-- Nachtmodus: Einstellungen oben rechts
-- Wetterort: Einstellungen → Wetter-Standort
-- Bewegungen reduzieren: Einstellungen → Bewegungen reduzieren
+Wetter-Ort bzw. Koordinaten werden zur Abfrage an Open-Meteo gesendet. Einstellungen werden lokal im Browser gespeichert. Es werden keine Wecker- oder Kalenderdaten an einen Server übertragen.
